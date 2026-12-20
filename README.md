@@ -34,10 +34,12 @@ pixi run install-envs                # the environments the jobs run in (also th
 
 In an existing clone without the submodule: `git submodule update --init`.
 
-Relate is not on conda. The relate module's `install` target unpacks the
-release archive after checking its sha256: put
-`relate_v1.2.4_x86_64_static.tgz` in `downloads/` (git-ignored), or let the
-target download it.
+Relate is not on conda, and its website asks you to accept its licence
+before downloading, so the workflow cannot fetch it. Download the Linux
+static build of v1.2.4 from <https://myersgroup.github.io/relate/> and save it
+as `downloads/relate_v1.2.4_x86_64_static.tgz` (git-ignored) in this folder.
+The relate module's `install` target unpacks it after checking its sha256,
+and fails with these instructions if it is missing.
 
 ## Running the workflow
 

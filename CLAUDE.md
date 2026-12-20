@@ -68,8 +68,8 @@ into place; no absolute paths in specs; every configuration key in
 - The deCODE conversion pairs each interval's start position with the cM
   at its end, as the earlier workflow did.
 - The Relate archive: `downloads/relate_v1.2.4_x86_64_static.tgz`
-  (git-ignored) is used when present; otherwise the module downloads the
-  URL in its `RELATE_RELEASE`, which was not confirmed when it was written.
+  (git-ignored) must be there before the first run; Relate's download needs
+  a licence box ticked, so nothing fetches it.
 - In a walls box: EBI and Ensembl are not reachable (no downloads), and
   git-lfs is not configured (no ~/.gitconfig), so `results/*.h5` show as
   modified in a checkout where they were smudged outside. Do not commit
