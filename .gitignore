@@ -147,3 +147,6 @@ slides/_freeze/
 *.egg-info
 
 **/*.quarto_ipynb
+
+# Commits brought in by `walls fetch` (see its --help)
+walls-fetch.bundle
