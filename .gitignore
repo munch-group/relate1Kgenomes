@@ -145,3 +145,5 @@ slides/_freeze/
 # pixi environments
 .pixi
 *.egg-info
+
+**/*.quarto_ipynb

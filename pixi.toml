@@ -6,6 +6,8 @@ platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
+install-envs = { cmd = "python _gwfmodule.py install-envs", description = "Install the tool environments of the modules in analyses.yml" }
+test = { cmd = "pytest -q test", description = "Check that the workflow is defined as intended" }
 
 [dependencies]
 bcftools = "*"
@@ -38,3 +40,13 @@ vscodenb = ">=0.1.34,<0.2"
 pyarrow = ">=22.0.0,<23"
 cairosvg = ">=2.8.2,<3"
 pd-lfs = ">=0.1.36,<0.2"
+pytest = ">=8"
+
+# The programs of this project's own module (onekg_workflow.py); its jobs run
+# them with `pixi run --frozen -e tool`. The relate module has its own.
+[feature.tool.dependencies]
+python = "3.12.*"
+curl = ">=8"
+
+[environments]
+tool = { features = ["tool"], no-default-feature = true }

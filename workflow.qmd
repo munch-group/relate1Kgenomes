@@ -1,0 +1,65 @@
+---
+title: The workflow
+---
+
+The gwf workflow runs [Relate](https://myersgroup.github.io/relate/) on the
+1000 Genomes high-coverage data, one run per chromosome and population.
+`analyses.yml` configures it, and it combines two modules:
+
+- **onekg** (`onekg_workflow.py`, this project's own module): downloads the
+  phased VCFs, the strict accessibility masks and the Ensembl ancestral
+  genome; makes Relate poplabels and the list of related individuals from
+  the sequence indexes; converts the deCODE map in `data/` to Relate's
+  format. Output: `steps/data/`.
+- **relate** ([munch-group/relate](https://github.com/munch-group/relate),
+  a git submodule in `modules/relate`): splits individuals into haploid
+  samples, prepares the input, infers genealogies, estimates population
+  sizes, tests for selection and makes tskit tree sequences. Output:
+  `steps/relate/<chrom>/<population>/`. Its documentation describes the
+  steps, settings and files.
+
+gwf connects the two through the files: relate's configuration names the
+paths onekg writes.
+
+## Running it
+
+```{.bash filename="Terminal"}
+git clone --recurse-submodules https://github.com/munch-group/relate1Kgenomes.git
+cd relate1Kgenomes
+pixi install --frozen
+pixi run install-envs                    # the environments the jobs run in
+pixi run gwf config set backend slurm
+pixi run gwf run
+```
+
+Relate is not on conda: the relate module unpacks its release archive after
+checking the sha256, from `downloads/relate_v1.2.4_x86_64_static.tgz` if
+that file is there, and otherwise downloads it.
+
+The workflow refuses to run with uncommitted changes in the project or the
+submodule (set `GWF_ALLOW_DIRTY=1` to override), and every definition of the
+workflow records the commits used in `steps/provenance.json` and
+`steps/data/provenance.json`.
+
+## Updating Relate's module
+
+```{.bash filename="Terminal"}
+cd modules/relate && git fetch && git checkout <new commit or tag> && cd ../..
+pixi run install-envs
+pixi run gwf status                      # what the update makes rerun
+git commit -am "Update the relate module"
+```
+
+## Results
+
+The selection p-values of all runs, collected into one table:
+
+```{.bash filename="Terminal"}
+cd steps/relate
+echo chrom,pop,pos,p_half_freq,p_two_alleles > ../../results/relate_snps_p_vals.csv
+for CHROM in chr* ; do for POP in $CHROM/* ; do pop=$(basename $POP)
+  cut -f '1,34,35' -d ' ' $CHROM/$pop/haplotypes_demog_sele.sele \
+    | awk "{print \"$CHROM \" \"$pop \" \$0}" | tail -n +2 \
+    | awk '$4 < -2 || $5 < -2' | tr ' ' ','
+done ; done >> ../../results/relate_snps_p_vals.csv
+```

@@ -1,0 +1,3 @@
+[submodule "modules/relate"]
+	path = modules/relate
+	url = https://github.com/munch-group/relate.git
