@@ -43,7 +43,7 @@ book:
       - notebooks/example.ipynb
     - part: "Workflows"
       chapters: 
-      - workflow.py
+      - workflow.qmd
     - part: "Reports"
       chapters: 
       - reports/example.qmd
