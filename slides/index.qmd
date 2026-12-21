@@ -1,17 +1,8 @@
 ---
 title: "Example"
-data: today
+date: today
 author: "Your name"
 ---
-
-```{python}
-#| echo: false
-# make global parameters available to embed in text
-import sys
-sys.path.append('..')
-from global_params import load_params
-params = load_params('../global_params.yml')
-```
 
 ## Admixture displacement in each <br>**geographical region** {.smaller}
 
@@ -49,21 +40,21 @@ Cross-references
 
 ### Sampling
 
-We used a sample size of `{python} params.sample_size`.
+Slides can embed values computed in Python, like `{python} 6 * 7`.
 
 In Denmark, the workplace interaction is very informal and largely unaffected by seniority and age. 
 
-{{< embed ../notebooks/example.ipynb#doc-sampling echo=false >}}
+{{< embed ../notebooks/example.ipynb#doc-summary echo=false >}}
 
 ## Social norms
 
 ### Neither academic seniority or age affected interaction
 
-{{< embed ../notebooks/example.ipynb#fig-danishinteraction >}}
+{{< embed ../notebooks/example.ipynb#fig-diversity >}}
 
 <!-- a bug in quarto does not allow successive embeds witout somthing in between (like this) -->
 
-{{< embed ../notebooks/example.ipynb#doc-formality-correlation echo=false >}}
+{{< embed ../notebooks/example.ipynb#tbl-summary echo=false >}}
 
 ## Slide title
 
@@ -93,11 +84,11 @@ Left column
 :::: {.columns}
 
 ::: {.column width="40%"}
-{{< embed ../notebooks/example.ipynb#doc-formality-correlation echo=false >}}
+{{< embed ../notebooks/example.ipynb#tbl-summary echo=false >}}
 :::
 
 ::: {.column width="60%"}
-{{< embed ../notebooks/example.ipynb#fig-danishinteraction >}}
+{{< embed ../notebooks/example.ipynb#fig-diversity >}}
 :::
 
 ::::

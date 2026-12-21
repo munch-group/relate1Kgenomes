@@ -5,7 +5,7 @@ high-coverage data (3,202 phased genomes, GRCh38): genealogies, population
 size histories and tests for selection for each of the 26 populations and
 23 chromosomes, and the notebooks, reports and slides that analyse them.
 
-![example event parameter](https://github.com/munch-group/relate1Kgenomes/actions/workflows/quarto-publish.yml/badge.svg?event=push)
+Site: <https://munch-group.github.io/relate1Kgenomes/>
 
 ## Contents
 
@@ -14,13 +14,16 @@ size histories and tests for selection for each of the 26 populations and
 | `analyses.yml` | configuration of the gwf workflow |
 | `onekg_workflow.py`, `scripts/sequence_index_samples.py` | this project's own workflow module: the 1000 Genomes input |
 | `modules/relate/` | the [relate](https://github.com/munch-group/relate) module, a git submodule: the Relate steps |
-| `workflow.py`, `_gwfmodule.py`, `.gwfconf.json` | the workflow's entry point and helpers, from the [munch-group-tool](https://github.com/munch-group/munch-group-tool) template |
-| `test/test_project.py` | checks of the workflow definition (`pixi run test`) |
+| `workflow.py`, `_gwfmodule.py`, `.gwfconf.json` | the workflow's entry point and helpers (from the template; do not edit) |
+| `test/` | checks of the workflow definition (`pixi run test`): `test_workflow.py` from the template, `test_project.py` for this project |
 | `data/` | the deCODE genetic map (`decode_hg38_sexavg_per_gen.tsv`) and small tables |
 | `steps/` | workflow output (not in git) |
 | `results/` | result tables shared through git (`*.h5` in git-lfs, parquet) |
-| `notebooks/`, `reports/`, `slides/`, `index.qmd`, `workflow.qmd` | the analysis: a Quarto book (`_quarto.yml`), published to GitHub Pages |
-| `scripts/add_gene_list_to_notion.py`, `gwfinfo.py`, `global_params.*` | helpers for the analysis |
+| `notebooks/` | the analyses of the results |
+| `index.qmd`, `references.qmd`, `slides/`, `_quarto.yml` | the Quarto site (`pixi run docs`), published to GitHub Pages |
+| `pixi.toml`, `pixi.lock` | the environments (committed: they make the project reproducible) |
+| `tools/` | scripts behind the pixi tasks (from the template) |
+| `scripts/add_gene_list_to_notion.py`, `gwfinfo.py` | helpers for the analysis |
 
 ## Setting up
 
@@ -135,13 +138,45 @@ csv2parquet ../../results/relate_snps_p_vals.csv ../../results/relate_snps_p_val
   release` printed there:
   `cd modules/relate && git fetch ../../../relate main && git checkout <commit> && cd ../..`
 - `workflow.py`, `_gwfmodule.py` and `.gwfconf.json` belong to the template:
-  replace them with the copies in `modules/relate` after it has a template
-  update, rather than editing them.
+  they change with template updates (`copier update`), not by hand.
 
-Check after changes: `pixi run test` (the workflow definition; nothing
-runs).
+Check after changes: `pixi run lint` and `pixi run test` (the workflow
+definition; nothing runs).
+
+## Daily routines
+
+| Task | Command |
+|:---|:---|
+| See what the workflow would do, and its state | `pixi run gwf status` |
+| Add an analysis module | `pixi run add-module NAME`, then a section in `analyses.yml` |
+| Add a package to the environment | `pixi add NAME` |
+| Rerun the notebooks | `pixi run notebooks` |
+| Render the site | `pixi run docs` (see `_book/index.html`) |
+| Check code | `pixi run lint` (and `pixi run format`), `pixi run test` |
+| Commit | `git add ...` then `pixi run commit` (a message written by Claude) or `git commit` |
+| Push | `git push` (in a walls box: `walls push main`) |
+| Mark a version (say, the one a paper used) | `pixi run release minor`, then push `main` |
+
+`pixi run release <major|minor|patch>` checks that `main` is clean, runs
+lint and tests in a fresh clone, and commits the new version in
+`pixi.toml`. Pushing `main` then makes CI tag it and create the GitHub
+release once the tests pass.
+
+## Template
+
+Made from the [munch-group project template](https://github.com/munch-group/munch-group-project)
+(version in `.copier-answers.yml`). A weekly workflow opens a pull request
+when the template has a new release; files from the template
+(`workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/`,
+`.github/workflows/`) change only that way.
 
 ## History
+
+In December 2026 the project moved onto the munch-group project template:
+the template's pixi tasks, CI (tests and lint, the site deployed from
+Actions, template updates), `tools/` and site layout. The old template's
+example report, `workflow.qmd`, `global_params.*`, `binder/` and
+`requirements.txt` were removed (they are in git history).
 
 Until December 2026 the Relate workflow was `workflow.py` here, configured
 by `config.yaml`, running Relate from a copy on the cluster. It moved to

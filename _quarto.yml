@@ -1,20 +1,28 @@
+# The project's site: a Quarto book of the notebooks, with the slides.
+# `pixi run docs` renders it into _book; on pushes to main the "Render and
+# Publish" workflow deploys it to GitHub Pages. Notebooks are not run when
+# the site is rendered: it shows their saved outputs (`pixi run notebooks`
+# reruns them).
 project:
   type: book
-  post-render: 
-    - quarto render slides/
+  render:
+    - index.qmd
+    - notebooks/*.ipynb
+    - references.qmd
+  post-render:
+    - quarto render slides
 
 execute:
   freeze: auto
   echo: true
-      
+
 format:
   html:
-    theme: 
+    theme:
       - default
-      - .custom.scss
+      - custom.scss
     toc-depth: 2
     notebook-links: true
-    number-sections: false  
     reference-location: margin
     mermaid:
       theme: neutral
@@ -25,32 +33,18 @@ comments:
 lightbox: true
 
 book:
-  repo-url: "https://github.com/munch-group/relate1Kgenomes"
-  repo-actions: [edit, issue, source]  
   title: "relate1Kgenomes"
-  author: "Kasper Munch"  
+  author: "Kasper Munch"
+  repo-url: "https://github.com/munch-group/relate1Kgenomes"
+  repo-actions: [edit, issue, source]
   sidebar:
     collapse-level: 1
-    search: true  
+    search: true
   chapters:
     - index.qmd
-    - part: "Slides"
-      chapters:
-      # (the same files must be listed _quarto-slides.yml to render as slides)
-      - slides/index.qmd 
     - part: "Notebooks"
-      chapters: 
-      - notebooks/example.ipynb
-    - part: "Workflows"
-      chapters: 
-      - workflow.qmd
-    - part: "Reports"
-      chapters: 
-      - reports/example.qmd
-    # - part: "Tables"
-    #   chapters: 
-    #   - tables/example.ipynb
-  downloads: [pdf]
-     
-bibliography: references.bib
+      chapters:
+        - notebooks/example.ipynb
+    - references.qmd
 
+bibliography: references.bib
