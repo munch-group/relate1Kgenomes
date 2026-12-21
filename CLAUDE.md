@@ -5,12 +5,15 @@ the results. README.md describes the project for people; this file adds
 what an agent needs to work on it.
 
 Never `git push` branches or tags, and never create releases: Kasper does
-that. Give the commands instead.
+that. Give the commands instead. Releases: `pixi run release minor` commits
+the version; pushing main makes CI tag it. Never edit the version in
+pixi.toml by hand.
 
 ## Layout
 
-A gwf parent project in the munch-group-tool layout (template:
-github.com/munch-group/munch-group-tool):
+An analysis project made from the munch-group project template
+(github.com/munch-group/munch-group-project, version in
+`.copier-answers.yml`): a gwf parent project of analysis modules.
 
 - `analyses.yml`: the workflow's configuration. Two modules:
   - `onekg` (`path: .`): `onekg_workflow.py` at the root, this project's
@@ -26,22 +29,29 @@ github.com/munch-group/munch-group-tool):
     reference gives one fixed path. gwf links the targets by those paths.
     `test_relate_reads_what_onekg_writes` checks that every input under
     `steps/` has a producer.
-- `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`: the template's files,
-  identical to the copies in `modules/relate`. Do not edit them here.
+- `workflow.py`, `_gwfmodule.py`, `.gwfconf.json`, `tools/`,
+  `.github/workflows/`: owned by the template; they change only with
+  `copier update` (the weekly template-update pull request). Do not edit
+  them here.
   `load_module(".")` finds `onekg_workflow.py` because the root
   `workflow.py` does not match `*_workflow.py`; keep exactly one
   `*_workflow.py` at the root.
-- `pixi.toml`: the default environment (gwf, PyYAML, pytest and the
-  notebook packages) defines the workflow and runs the tests; the `tool`
+- `pixi.toml`: the template's tasks (`test`, `lint`, `docs`, `notebooks`,
+  `add-module`, `install-envs`, `release`, ...). The default environment
+  (gwf, PyYAML, pytest, ruff, quarto and the notebook packages; Python 3.12
+  because genominterv needs it) defines the workflow and runs the tests; the `tool`
   environment (python, curl) runs onekg's jobs. The relate module has its
   own `pixi.toml`/`pixi.lock` and `tool` environment.
+- `test/test_workflow.py` (from the template): every module is checked out
+  and analyses.yml defines the workflow.
 - `test/test_project.py` (`pixi run test`): defines the workflow from
   analyses.yml in a temporary folder, with the paths pointed back at the
   repository; runs the map conversion for chr21 and the sequence-index
   script on small inputs. Nothing downloads, no jobs run.
-- `notebooks/`, `reports/`, `slides/`, `index.qmd`, `workflow.qmd`,
-  `_quarto.yml`: the Quarto book, published by
-  `.github/workflows/quarto-publish.yml` on pushes to main. `results/*.h5`
+- `notebooks/`, `slides/`, `index.qmd`, `references.qmd`, `_quarto.yml`:
+  the Quarto book (`pixi run docs`, into `_book`), deployed to GitHub Pages
+  from Actions by `.github/workflows/quarto-publish.yml` on pushes to main.
+  It shows the notebooks' saved outputs; `pixi run notebooks` reruns them. `results/*.h5`
   are in git-lfs.
 
 ## Rules for onekg_workflow.py
@@ -78,4 +88,5 @@ into place; no absolute paths in specs; every configuration key in
 ## Checks
 
     pixi run test                 # workflow definition
+    pixi run lint                 # ruff
     pixi run gwf status           # needs a clean tree, or GWF_ALLOW_DIRTY=1

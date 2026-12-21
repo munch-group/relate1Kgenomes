@@ -1,0 +1,10 @@
+# Changes here will be overwritten by Copier; do not edit by hand.
+_commit: v1.0.0
+_src_path: gh:munch-group/munch-group-project
+author_email: kaspermunch@birc.au.dk
+author_name: Kasper Munch
+description: Relate on the 1000 Genomes high-coverage data, and the notebooks analysing
+    the results.
+project_name: relate1Kgenomes
+slides: true
+thesis: false
