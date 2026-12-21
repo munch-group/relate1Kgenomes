@@ -154,11 +154,11 @@
 
 
 
-import requests
 import os
 import time
-from typing import Dict, List, Set
-from datetime import datetime
+
+import requests
+
 
 class RateLimiter:
     """Simple rate limiter to ensure max 3 requests per second"""
@@ -180,10 +180,10 @@ class RateLimiter:
 
 def add_category_tags(database_id: str, 
                       token: str, 
-                      gene_categories: Dict[str, List[str]], 
+                      gene_categories: dict[str, list[str]], 
                       multiselect_column: str,
                       batch_size: int = 100,
-                      dry_run: bool = False) -> Dict:
+                      dry_run: bool = False) -> dict:
     """
     Add category tags to genes in a Notion database with full pagination support.
     
@@ -284,7 +284,7 @@ def add_category_tags(database_id: str,
         if update_response.status_code != 200:
             raise Exception(f"Failed to update database schema: {update_response.text}")
     else:
-        print(f"All tags already exist in schema (or dry run mode)")
+        print("All tags already exist in schema (or dry run mode)")
     
     # Step 2: Fetch ALL pages with pagination
     print(f"\n2. Fetching all pages from database (batch size: {batch_size})...")

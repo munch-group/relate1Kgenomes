@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 import json
-import sys
-import subprocess
 import pprint
 import re
+import subprocess
+import sys
 
 
 def find_closing(text, idx):
