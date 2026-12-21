@@ -119,14 +119,21 @@ csv2parquet ../../results/relate_snps_p_vals.csv ../../results/relate_snps_p_val
 - **The 1000 Genomes input**: `onekg_workflow.py`. Keep the paths it writes
   in step with the relate analysis in `analyses.yml`, which names them.
 - **The Relate steps**: change the [relate](https://github.com/munch-group/relate)
-  repository, then update the submodule here:
+  repository and release it there (`pixi run release minor`, then push
+  `main`: its CI makes the release vX.Y.Z). Then move the submodule here to
+  the release:
 
   ```bash
-  cd modules/relate && git fetch && git checkout <commit or tag> && cd ../..
+  cd modules/relate && git fetch --tags && git checkout vX.Y.Z && cd ../..
   pixi run install-envs
   pixi run gwf status        # what the update makes rerun
-  git commit -am "Update the relate module"
+  git commit -am "Use relate vX.Y.Z"
   ```
+
+  In a walls box git cannot fetch from GitHub: fetch the release commit
+  from the local relate checkout instead, with the command `pixi run
+  release` printed there:
+  `cd modules/relate && git fetch ../../../relate main && git checkout <commit> && cd ../..`
 - `workflow.py`, `_gwfmodule.py` and `.gwfconf.json` belong to the template:
   replace them with the copies in `modules/relate` after it has a template
   update, rather than editing them.
