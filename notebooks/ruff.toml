@@ -1,0 +1,27 @@
+# Lint settings for notebooks/: the project's ruff.toml, without the
+# notebooks and helper modules from before the move onto munch-group-project.
+# They have many old findings, and some cells no longer run as they are
+# (undefined names, broken indentation). New notebooks are linted.
+extend = "../ruff.toml"
+extend-exclude = [
+    "1000g_relate.ipynb",
+    "all_pops_summary.ipynb",
+    "baboon_run_stats.ipynb",
+    "chrX_deg_genes.ipynb",
+    "chrom_ideograms.ipynb",
+    "davide_tree_stats.ipynb",
+    "flank_stat.ipynb",
+    "gene_lists.ipynb",
+    "gene_plots.ipynb",
+    "getting_started.ipynb",
+    "go_enrichment.ipynb",
+    "go_graphs.ipynb",
+    "go_info.ipynb",
+    "kasper_stats.py",
+    "meta_data.py",
+    "nb01_deg.ipynb",
+    "nb02_sfari.ipynb",
+    "new_retrieval_method.ipynb",
+    "relate_pos_neg_stat.ipynb",
+    "tskit_howto.ipynb",
+]

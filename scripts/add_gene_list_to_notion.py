@@ -349,7 +349,6 @@ def add_category_tags(database_id: str,
         
         # Get gene name from various possible property types
         gene_name = None
-        gene_property_name = None
         
         # Try common property names for gene
         for prop_name in ["gene_name", "Gene Name", "Gene", "Name", "Title"]:
@@ -365,15 +364,12 @@ def add_category_tags(database_id: str,
 
                 if prop["type"] == "title" and prop.get("title"):
                     gene_name = prop["title"][0]["plain_text"]
-                    gene_property_name = prop_name
                     break
                 elif prop["type"] == "rich_text" and prop.get("rich_text"):
                     gene_name = prop["rich_text"][0]["plain_text"]
-                    gene_property_name = prop_name
                     break
                 elif prop["type"] == "select" and prop.get("select"):
                     gene_name = prop["select"]["name"]
-                    gene_property_name = prop_name
                     break
         
         if gene_name:
